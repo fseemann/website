@@ -2,12 +2,10 @@
   <main>
     <div class="my-16">
       <ol class="mt-4 grid sm:grid-cols-2 gap-16">
-        <ContentNavigation :query="query" v-slot="{ navigation }">
-          <li v-for="blogEntry in navigation[0].children" :key="blogEntry.title">
-            <h2 class="font-bold text-xl sm:text-2xl">Latest blog post</h2>
-            <card-blog-entry class="mt-4" :blog-entry="blogEntry" />
-          </li>
-        </ContentNavigation>
+        <li v-if="blogEntry">
+          <h2 class="font-bold text-xl sm:text-2xl">Latest blog post</h2>
+          <card-blog-entry class="mt-4" :blog-entry="blogEntry" />
+        </li>
         <li>
           <h2 class="font-bold text-xl sm:text-2xl">About me</h2>
           <div class="mt-4 sm:flex sm:space-x-4">
@@ -48,5 +46,7 @@
 </template>
 
 <script setup>
-const query = queryContent("blog").limit(1).sort({ writtenAt: -1 });
+const { data: blogEntry } = await useAsyncData('latest-blog-post', () =>
+  queryCollection('blog').order('writtenAt', 'DESC').first()
+)
 </script>

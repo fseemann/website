@@ -1,4 +1,5 @@
 export default defineNuxtConfig({
+  srcDir: '.',
   modules: ['@nuxt/content', '@nuxtjs/color-mode', 'nuxt-gtag'],
   postcss: {
     plugins: {
@@ -8,15 +9,14 @@ export default defineNuxtConfig({
   },
   css: ['~/assets/tailwind.css'],
   content: {
-    highlight: {
-      preload: ['java'],
-      theme: {
-        default: 'github-light',
-        dark: 'github-dark',
+    experimental: { sqliteConnector: 'native' },
+    build: {
+      markdown: {
+        highlight: {
+          langs: ['java'],
+          theme: { default: 'github-light', dark: 'github-dark' },
+        },
       },
-    },
-    navigation: {
-      fields: ['description', 'writtenAt', 'thumbnail', 'thumbnailAlt'],
     },
   },
   colorMode: {

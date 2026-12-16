@@ -13,7 +13,7 @@ export const useBlogHead = (doc) =>
       { property: 'og:type', content: 'website' },
       {
         property: 'og:url',
-        content: `https://www.felixseemann.de${doc._path}`,
+        content: `https://www.felixseemann.de${doc.path}`,
       },
       { property: 'og:title', content: doc.title },
       { property: 'og:description', content: doc.description },
@@ -28,7 +28,7 @@ export const useBlogHead = (doc) =>
       { property: 'twitter:card', content: 'summary_large_image' },
       {
         property: 'twitter:url',
-        content: `https://www.felixseemann.de${doc._path}`,
+        content: `https://www.felixseemann.de${doc.path}`,
       },
       { property: 'twitter:title', content: doc.title },
       { property: 'twitter:description', content: doc.description },

@@ -6,7 +6,7 @@
     <p class="mt-2">{{ blogEntry.description }}</p>
   </div>
   <div>
-    <NuxtLink class="font-bold underline" :to="blogEntry._path">
+    <NuxtLink class="font-bold underline" :to="blogEntry.path">
       Read blog entry
     </NuxtLink>
   </div>

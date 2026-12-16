@@ -10,8 +10,10 @@
 </template>
 
 <script setup>
-const blogEntries = await queryContent("blog")
-  .only(['title', 'description', 'writtenAt', 'thumbnail', 'thumbnailAlt', '_path'])
-  .sort({ writtenAt: -1 })
-  .find()
+const { data: blogEntries } = await useAsyncData('blog-posts', () =>
+  queryCollection('blog')
+    .select('title', 'description', 'writtenAt', 'thumbnail', 'thumbnailAlt', 'path')
+    .order('writtenAt', 'DESC')
+    .all()
+)
 </script>
