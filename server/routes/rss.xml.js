@@ -1,14 +1,15 @@
 import { Feed } from 'feed'
-import { serverQueryContent } from '#content/server'
+import { queryCollection } from '@nuxt/content/server'
 
 const basePath = 'https://www.felixseemann.de'
 
 export default defineEventHandler(async (event) => {
-  const docs = await serverQueryContent(event, {
-    only: ['title', 'description', 'writtenAt', '_path'],
-    sort: { writtenAt: -1 },
-    limit: 5,
-  }).find()
+  const docs = await queryCollection(event, 'blog')
+    .select('title', 'description', 'writtenAt', 'path')
+    .order('writtenAt', 'DESC')
+    .limit(5)
+    .all()
+  setResponseHeader(event, 'Content-Type', 'application/rss+xml; charset=utf-8')
 
   const feed = new Feed({
     title: 'Felix Seemann',
@@ -31,8 +32,8 @@ export default defineEventHandler(async (event) => {
   docs.forEach((doc) => {
     feed.addItem({
       title: doc.title,
-      id: basePath + doc._path,
-      link: basePath + doc._path,
+      id: basePath + doc.path,
+      link: basePath + doc.path,
       description: doc.description,
       date: new Date(doc.writtenAt),
     })

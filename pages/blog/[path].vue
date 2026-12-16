@@ -10,24 +10,18 @@
 </template>
 
 <script setup>
-const route = useRoute();
-const dateFormat = useDateFormat();
+definePageMeta({ key: (route) => route.path })
 
-const path = route.path.charAt(route.path.length - 1) === "/" ? route.path.substr(0, route.path.length - 1) : route.path;
+const route = useRoute()
+const dateFormat = useDateFormat()
+const path = route.path.replace(/\/$/, '')
+const { data: doc } = await useAsyncData(`blog-post:${path}`, () =>
+  queryCollection('blog').path(path).first()
+)
 
-const doc = await queryContent()
-  .where({ _path: path })
-  .findOne()
-  .catch(() => {
-    throw createError({
-      statusCode: 404,
-      statusMessage: "Page Not Found"
-    });
-  })
+if (!doc.value) {
+  throw createError({ statusCode: 404, statusMessage: 'Page Not Found' })
+}
 
-const head = useBlogHead(doc)
-
-onBeforeRouteLeave(() => {
-  head.dispose()
-})
+useBlogHead(doc.value)
 </script>

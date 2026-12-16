@@ -7,13 +7,30 @@
     "preview": "nuxt preview"
   },
   "devDependencies": {
-    "@nuxt/content": "^2.3.0",
-    "@nuxtjs/color-mode": "^3.2.0",
+    "@nuxt/content": "3.17.0",
+    "@nuxtjs/color-mode": "4.2.0",
     "@tailwindcss/typography": "^0.5.8",
-    "feed": "^4.2.2",
-    "nuxt": "3.0.0",
-    "nuxt-gtag": "^1.1.1",
-    "prettier": "2.7.1",
-    "tailwindcss": "^3.2.4"
+    "autoprefixer": "^10.4.0",
+    "feed": "6.0.0",
+    "nuxt": "4.7.1",
+    "nuxt-gtag": "5.1.0",
+    "prettier": "3.10.3",
+    "tailwindcss": "^3.4.0",
+    "zod": "4.6.7"
+  },
+  "engines": {
+    "node": ">=24"
+  },
+  "overrides": {
+    "@mapbox/node-pre-gyp": {
+      "tar": "8.1.9"
+    },
+    "@tailwindcss/typography": {
+      "postcss-selector-parser": "6.1.6"
+    },
+    "@nuxt/content": {
+      "zod": "$zod"
+    },
+    "minimatch@10": "11.0.13"
   }
 }

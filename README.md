@@ -1,6 +1,6 @@
-# Nuxt 3 Minimal Starter
+# felixseemann.de
 
-Look at the [nuxt 3 documentation](https://v3.nuxtjs.org) to learn more.
+Use Node.js 24 LTS and run `npm ci` before building. `npm run build` generates the static site in `.output/public`.
 
 ## Setup
 
