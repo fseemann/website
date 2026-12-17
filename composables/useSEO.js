@@ -1,7 +1,7 @@
 export const useBlogHead = (doc) =>
   useHead({
     title: doc.title,
-    viewport: 'width=device-width, initial-scale=1, maximum-scale=1',
+    viewport: 'width=device-width, initial-scale=1',
     charset: 'utf-8',
     htmlAttrs: {
       lang: 'en',
@@ -53,7 +53,7 @@ export const useBlogHead = (doc) =>
 export const useDefaultHead = () =>
   useHead({
     title: 'Felix Seemann',
-    viewport: 'width=device-width, initial-scale=1, maximum-scale=1',
+    viewport: 'width=device-width, initial-scale=1',
     charset: 'utf-8',
     htmlAttrs: {
       lang: 'en',
@@ -62,7 +62,7 @@ export const useDefaultHead = () =>
       {
         name: 'description',
         content:
-          'Freelance full-stack developer and domain-driven design specialist.',
+          'Senior software developer writing about software architecture and domain-driven design.',
       },
       { name: 'author', content: 'Felix Seemann' },
     ],

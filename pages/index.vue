@@ -8,17 +8,18 @@
         </li>
         <li>
           <h2 class="font-bold text-xl sm:text-2xl">About me</h2>
-          <div class="mt-4 sm:flex sm:space-x-4">
-            <img class="mb-4 sm:mb-0 rounded max-w-16 max-h-32 object-cover" width="196" height="144" src="/img/felix-seemann.webp" alt="Self-portrait" />
-            <p class="flex-1">I am a full-stack developer with a focus on software architecture following
-              Domain-Driven Design.</p>
+          <div class="mt-4 lg:flex lg:items-start lg:gap-4">
+            <img
+              class="mb-4 aspect-square w-28 min-h-28 shrink-0 rounded object-cover sm:w-36 sm:min-h-36 lg:mb-0 lg:w-44 lg:min-h-44"
+              width="256"
+              height="256"
+              src="/img/felix-seemann.webp"
+              alt="Self-portrait"
+            />
+            <p class="flex-1">I’m a senior software developer with a focus on software architecture and domain-driven design.</p>
           </div>
-          <p class="my-4">I enjoy writing web-based business applications in Java, Kotlin and Vue. I apply technical
-            patterns from Domain-Driven Design to free business logic from technical dependencies and loosely couple use
-            cases via domain events to create complex but still maintainable applications.</p>
-          <p>Learning more about software design and growing my skills to create <span
-            class="text-emerald-800 dark:text-emerald-200">performant und maintainable software is
-            my passion.</span></p>
+          <p class="mt-4">I work across languages and choose the tools that fit the problem. Right now I gravitate toward lightweight ecosystems like TypeScript and Go.</p>
+          <p class="mt-4">I write about structuring software so it’s easier to change and operate as it grows.</p>
         </li>
       </ol>
     </div>
@@ -35,10 +36,7 @@
         </a>
       </p>
       <p class="mt-4">
-        <a class="inline-flex underline" href="https://twitter.com/felix_seemann" aria-label="Link to twitter" target="_blank">
-          <svg-twitter class="w-4" />
-          <span class="ml-1">felix_seemann</span>
-        </a>
+        <a class="underline" href="https://github.com/fseemann">GitHub</a>
       </p>
       <p class="mt-4">I am based in Germany but feel free to contact me regardless of your country.</p>
     </div>
