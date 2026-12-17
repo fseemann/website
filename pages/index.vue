@@ -8,8 +8,14 @@
         </li>
         <li>
           <h2 class="font-bold text-xl sm:text-2xl">About me</h2>
-          <div class="mt-4 sm:flex sm:space-x-4">
-            <img class="mb-4 sm:mb-0 rounded max-w-16 max-h-32 object-cover" width="196" height="144" src="/img/felix-seemann.webp" alt="Self-portrait" />
+          <div class="mt-4 lg:flex lg:items-start lg:gap-4">
+            <img
+              class="mb-4 aspect-square w-28 min-h-28 shrink-0 rounded object-cover sm:w-36 sm:min-h-36 lg:mb-0 lg:w-44 lg:min-h-44"
+              width="256"
+              height="256"
+              src="/img/felix-seemann.webp"
+              alt="Self-portrait"
+            />
             <p class="flex-1">I’m a senior software developer with a focus on software architecture and domain-driven design.</p>
           </div>
           <p class="mt-4">I work across languages and choose the tools that fit the problem. Right now I gravitate toward lightweight ecosystems like TypeScript and Go.</p>
