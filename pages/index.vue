@@ -30,12 +30,6 @@
         </a>
       </p>
       <p class="mt-4">
-        <a class="inline-flex underline" href="https://twitter.com/felix_seemann" aria-label="Link to twitter" target="_blank">
-          <svg-twitter class="w-4" />
-          <span class="ml-1">felix_seemann</span>
-        </a>
-      </p>
-      <p class="mt-4">
         <a class="underline" href="https://github.com/fseemann">GitHub</a>
       </p>
       <p class="mt-4">I am based in Germany but feel free to contact me regardless of your country.</p>

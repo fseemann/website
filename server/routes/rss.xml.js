@@ -18,7 +18,7 @@ export default defineEventHandler(async (event) => {
     link: basePath,
     language: 'en',
     favicon: basePath + '/favicon.ico',
-    copyright: 'All rights reserved 2022, Felix Seemann',
+    copyright: 'All rights reserved 2026, Felix Seemann',
     feedLinks: {
       rss: basePath + '/rss.xml',
     },
